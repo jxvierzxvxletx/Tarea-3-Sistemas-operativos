@@ -2,7 +2,7 @@
 
 Tarea 3 de Sistemas Operativos, Universidad Diego Portales, 2026-2.
 
-- Integrantes: por completar.
+- Integrantes: Javier Zavaleta y Martina Veloso.
 - Video de demostración: se agregará al finalizar el proyecto (máximo 12 minutos).
 
 **Estado:** el proyecto está en desarrollo. Los módulos de asignación enlazada, indexada y monitor están implementados; la base del disco, el ciclo de simulación y el programa principal aún están pendientes. Por ello, las instrucciones de ejecución describen el programa previsto y todavía no se puede ejecutar el simulador completo.
