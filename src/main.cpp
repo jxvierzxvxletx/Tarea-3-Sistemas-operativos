@@ -59,30 +59,29 @@ void ingresarParametros(int & tamanoMB, int & tamanoBloqueKB,
     tamanoBloqueKB = leerEntero(
         "Ingrese el tamaño del bloque en KB: ", 1, capacidadKB);
 
-    while (true)
+    cout << endl;
+    cout << "Mecanismos de asignación disponibles:" << endl;
+    cout << "1. Contigua" << endl;
+    cout << "2. Enlazada" << endl;
+    cout << "3. Indexada" << endl;
+
+    int opcion = leerEntero(
+        "Seleccione el mecanismo (1-3): ", 1, 3);
+
+    if (opcion == 1)
     {
-        cout << endl;
-        cout << "Mecanismos de asignación disponibles:" << endl;
-        cout << "- contigua" << endl;
-        cout << "- enlazada" << endl;
-        cout << "- indexada" << endl;
-        cout << "Ingrese el mecanismo: ";
-
-        if (!getline(cin, mecanismo))
-        {
-            cout << "Entrada finalizada." << endl;
-            exit(EXIT_FAILURE);
-        }
-
-        if (mecanismo == "contigua" ||
-            mecanismo == "enlazada" ||
-            mecanismo == "indexada")
-        {
-            break;
-        }
-
-        cout << "Error: mecanismo de asignación inválido." << endl;
+        mecanismo = "contigua";
     }
+    else if (opcion == 2)
+    {
+        mecanismo = "enlazada";
+    }
+    else if (opcion == 3)
+    {
+        mecanismo = "indexada";
+    }
+
+    cout << endl;
 
     minKB = leerEntero(
         "Ingrese el tamaño mínimo de archivo en KB: ",
