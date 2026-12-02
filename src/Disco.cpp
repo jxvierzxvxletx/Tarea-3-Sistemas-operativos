@@ -219,6 +219,12 @@ void Disco::mostrarResumen()
 
 void Disco::mostrarMapa()
 {
+    if (totalBloques > 2048)
+    {
+        cout << "El mapa no se muestra porque el disco tiene mas de 2048 bloques." << endl;
+        return;
+    }
+
     for (int i = 0; i < totalBloques; i++)
     {
         if (estaLibre(i))
@@ -230,7 +236,14 @@ void Disco::mostrarMapa()
             char letra = 'A' + (bloques[i] % 26);
             cout << letra;
         }
+        if ((i + 1) % 64 == 0)
+        {
+            cout << endl;
+        }
     }
 
-    cout << endl;
+    if (totalBloques % 64 != 0)
+    {
+        cout << endl;
+    }
 }
