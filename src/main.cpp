@@ -47,9 +47,7 @@ int leerEntero(string mensaje, int minimo, int maximo)
 void ingresarParametros(int & tamanoMB, int & tamanoBloqueKB,
                         string & mecanismo, int & minKB, int & maxKB)
 {
-    cout << "========================================" << endl;
     cout << " SIMULADOR DE ASIGNACIÓN DE ARCHIVOS" << endl;
-    cout << "========================================" << endl;
 
     tamanoMB = leerEntero(
         "Ingrese el tamaño del disco en MB: ", 1, 1024);
@@ -128,7 +126,7 @@ int main()
     Disco * disco = new Disco(tamanoMB, tamanoBloqueKB);
 
     cout << endl;
-    cout << "========== CONFIGURACIÓN ==========" << endl;
+    cout << "-- CONFIGURACIÓN --" << endl;
 
     disco -> mostrarResumen();
 
@@ -149,7 +147,7 @@ int main()
         disco, asignador, minKB, maxKB);
 
     cout << endl;
-    cout << "========== INICIO SIMULACIÓN ==========" << endl;
+    cout << "-- INICIO SIMULACIÓN --" << endl;
 
     simulador -> iniciar();
 
