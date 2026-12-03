@@ -36,7 +36,7 @@ void Monitor::simularAcceso(vector <Archivo *> & archivos)
 	int accesos = 0;
 	int bloqueFisico = this -> asignador -> buscarBloque(archivo, posicion, accesos);
 	int bloqueLogico = this -> asignador -> calcularBloqueLogico(posicion);
-	cout << "Archivo " << archivo -> getNombre() << ", posicion logica " << posicion
+	cout << "Acceso simulado: archivo " << archivo -> getNombre() << ", posicion logica " << posicion
 		<< " KB -> bloque logico " << bloqueLogico << " -> bloque fisico " << bloqueFisico
 		<< ", accesos: " << accesos << endl;
 	this -> totalAccesos += accesos;
@@ -46,7 +46,10 @@ void Monitor::simularAcceso(vector <Archivo *> & archivos)
 void Monitor::registrarFragmentacion()
 {
 	float fragmentacion = this -> disco -> calcularFragmentacionExterna();
-	cout << "Fragmentacion externa: " << fragmentacion << "%" << endl;
+	cout << "Fragmentacion externa: " << fragmentacion << "%"
+		<< " (bloques libres: " << this -> disco -> getBloquesLibres()
+		<< ", mayor espacio libre continuo: " << this -> disco -> mayorHuecoLibre()
+		<< " bloques)" << endl;
 	this -> historialFragmentacion.push_back(fragmentacion);
 	this -> sumaFragmentacion += fragmentacion;
 	this -> cantidadMuestras++;
@@ -60,7 +63,6 @@ void Monitor::mostrarEstado(int segundo, int cantidadArchivos)
 {
 	cout << "Segundo: " << segundo << ", archivos activos: " << cantidadArchivos
 		<< ", utilizacion: " << this -> disco -> calcularUtilizacion() << "%" << endl;
-	this -> disco -> mostrarMapa();
 }
 
 void Monitor::mostrarEstadisticasFinales(int segundos, string motivo)
