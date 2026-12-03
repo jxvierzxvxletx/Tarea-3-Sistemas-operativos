@@ -4,18 +4,27 @@ Tarea 3 de Sistemas Operativos, Universidad Diego Portales, 2026-2.
 
 Integrantes: Javier Zavaleta y Martina Veloso.
 
-Video de demostración: pendiente de incorporar el enlace.
-
 ## Requisitos, compilación y ejecución
 
-Se requiere un ambiente UNIX, `make` y un compilador compatible con C++17. Para compilar y ejecutar el programa:
+Se requiere un ambiente UNIX, `make` y un compilador compatible con C++17. Para compilar el programa:
 
 ```bash
 make
+```
+
+Este comando compila los archivos fuente de `src/`, guarda los archivos objeto `.o` en `build/` y los enlaza para crear el ejecutable `simulador`. El `Makefile` utiliza `g++ -Wall -Wextra -std=c++17 -Iinclude` y enlaza con `-lpthread`.
+
+Para iniciar la simulación:
+
+```bash
 ./simulador
 ```
 
-El `Makefile` utiliza `g++ -Wall -Wextra -std=c++17 -Iinclude` y enlaza con `-lpthread`. Para eliminar los archivos compilados y el ejecutable se puede utilizar `make clean`.
+Para eliminar los archivos objeto y el ejecutable:
+
+```bash
+make clean
+```
 
 ## Parámetros
 
@@ -61,6 +70,3 @@ Las declaraciones se encuentran en `include/` y las implementaciones en `src/`:
 | `Simulador` | Coordina la creación, eliminación y los eventos periódicos. |
 | `main.cpp` | Solicita los parámetros e inicia la simulación. |
 
-## Verificación
-
-El programa completo se compiló y enlazó sin advertencias con las opciones estrictas indicadas. Se probaron los tres mecanismos de asignación y los eventos periódicos.
