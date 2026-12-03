@@ -37,7 +37,7 @@ El disco se representa como una secuencia de bloques libres u ocupados. Los arch
 
 La simulación termina cuando no se puede asignar un archivo. Se informa el motivo, el archivo que no cupo, los bloques necesarios, los bloques libres y el mayor hueco libre. Las estadísticas finales incluyen utilización, archivos creados y eliminados, fragmentación y promedio de accesos.
 
-El mapa representa los bloques libres con `.` y los ocupados con letras asociadas al identificador del archivo, con 64 caracteres por línea. Si el disco tiene más de 2048 bloques, se muestra un aviso en lugar del mapa.
+En cada evento periódico se muestran los bloques libres, el mayor espacio libre continuo y la tabla de archivos activos con sus bloques asignados.
 
 ## Mecanismos y decisiones de diseño
 
@@ -63,4 +63,4 @@ Las declaraciones se encuentran en `include/` y las implementaciones en `src/`:
 
 ## Verificación
 
-El programa completo se compiló y enlazó sin advertencias con las opciones estrictas indicadas. El [plan de pruebas](docs/plan-pruebas.md) describe los casos de integración; sus resultados siguen pendientes de ejecución y registro.
+El programa completo se compiló y enlazó sin advertencias con las opciones estrictas indicadas. Se probaron los tres mecanismos de asignación y los eventos periódicos.
