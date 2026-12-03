@@ -109,7 +109,7 @@ void Simulador::eliminarArchivoAleatorio()
 void Simulador::mostrarTablaArchivos()
 {
     cout << endl;
-    cout << "========== ARCHIVOS ACTIVOS ==========" << endl;
+    cout << "-- ARCHIVOS ACTIVOS --" << endl;
     cout << "Cantidad de archivos: " << archivos.size() << endl;
 
     if (archivos.empty())
@@ -165,7 +165,7 @@ void Simulador::iniciar()
             segundo % SEGUNDOS_EVENTOS == 0)
         {
             cout << endl;
-           cout << "===== ELIMINACIÓN, ACCESO Y FRAGMENTACIÓN =====" << endl;
+           cout << "-- ELIMINACIÓN, ACCESO Y FRAGMENTACIÓN --" << endl;
             cout << "Segundo: " << segundo << endl;
 
             eliminarArchivoAleatorio();
@@ -181,7 +181,7 @@ void Simulador::iniciar()
     }
 
     cout << endl;
-    cout << "========== FIN DE LA SIMULACIÓN ==========" << endl;
+    cout << "-- FIN DE LA SIMULACIÓN --" << endl;
 
     mostrarTablaArchivos();
 
